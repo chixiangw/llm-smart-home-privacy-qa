@@ -74,7 +74,8 @@ All data are in the repository, and no model or API key is needed.
 | Experiment 2 (all results) | 5 to 10 min | 50 MB |
 
 We measured these times on the laptop described above.
-On Colab, the times depend on the machine that Colab assigns.
+On the standard Colab runtime, the whole notebook, including the setup, took about 20 minutes in our test.
+The times on Colab depend on the machine that Colab assigns.
 
 ## Environment
 

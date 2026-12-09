@@ -16,6 +16,7 @@ All three options run the same code and give the same results.
 [Open the walkthrough notebook in Google Colab](https://colab.research.google.com/github/chixiangw/llm-smart-home-privacy-qa/blob/main/walkthrough.ipynb) and choose **Runtime > Run all**.
 A Google account is needed.
 The first cell downloads this repository and installs the environment on the Colab machine.
+The full notebook takes about 20 minutes on the standard Colab runtime.
 
 ### Option 2: Local installation without Docker
 
