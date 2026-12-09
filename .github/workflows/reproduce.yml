@@ -1,0 +1,45 @@
+# Fresh-machine tests on GitHub's Linux machines (amd64):
+# 1. Docker: build the image, check the environment, reproduce all results.
+# 2. setup.sh: install the environment with uv, check it, reproduce all results, run the notebook.
+name: reproduce
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t iotqa .
+      - name: Check the environment
+        run: docker run --rm iotqa ./test.sh
+      - name: Reproduce all results
+        run: docker run --rm -v "$PWD/outputs:/artifact/outputs" iotqa ./reproduce.sh
+      - name: Keep the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: outputs-docker
+          path: outputs
+
+  setup-sh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up the environment
+        run: ./setup.sh
+      - name: Reproduce all results
+        run: ./reproduce.sh
+      - name: Run the walkthrough notebook
+        run: .venv/bin/jupyter nbconvert --to notebook --execute walkthrough.ipynb --output outputs/walkthrough_run.ipynb --ExecutePreprocessor.timeout=1800
+      - name: Keep the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: outputs-setup-sh
+          path: outputs

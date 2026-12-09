@@ -1,0 +1,72 @@
+[
+ {
+  "generated": "latex/all_eqs_boxplot_values.tex",
+  "expected": "expected/tables/all_eqs_boxplot_values.tex",
+  "paper_file": "appendix/appendix-b-supplementary-results.tex",
+  "label": "all_eqs_boxplot_values",
+  "skip_leading_numbers": 0
+ },
+ {
+  "generated": "latex/tab_per_llm_pairwise_all_eqs.tex",
+  "expected": "expected/tables/tab_per_llm_pairwise_all_eqs.tex",
+  "paper_file": "appendix/appendix-b-supplementary-results.tex",
+  "label": "per_llm_pairwise_all_eqs",
+  "skip_leading_numbers": 0
+ },
+ {
+  "generated": "latex/revision_error_types.tex",
+  "expected": "expected/tables/revision_error_types.tex",
+  "paper_file": "appendix/appendix-b-supplementary-results.tex",
+  "label": "error_types",
+  "skip_leading_numbers": 0
+ },
+ {
+  "generated": "latex/revision_error_types_per_llm.tex",
+  "expected": "expected/tables/revision_error_types_per_llm.tex",
+  "paper_file": "appendix/appendix-b-supplementary-results.tex",
+  "label": "error_types_per_llm",
+  "skip_leading_numbers": 0
+ },
+ {
+  "generated": "latex/revision_empty_context_answers.tex",
+  "expected": "expected/tables/revision_empty_context_answers.tex",
+  "paper_file": "appendix/appendix-b-supplementary-results.tex",
+  "label": "empty_context_answers",
+  "skip_leading_numbers": 0
+ },
+ {
+  "generated": "latex/revision_eq_ba_ranking.tex",
+  "expected": "expected/tables/revision_eq_ba_ranking.tex",
+  "paper_file": "tabs/revision_eq_ba_ranking.tex",
+  "label": null,
+  "skip_leading_numbers": 0
+ },
+ {
+  "generated": "document_selection/item7c_latex/table4_with_loqo_rows.tex",
+  "expected": "expected/tables/table4_with_loqo_rows.tex",
+  "paper_file": "body.tex",
+  "label": "per_eq_mapping_main",
+  "skip_leading_numbers": 4
+ },
+ {
+  "generated": "latex/dependencies_rows.tex",
+  "expected": "expected/tables/dependencies_rows.tex",
+  "paper_file": "appendix/appendix-a-methods.tex",
+  "label": "dependencies",
+  "skip_leading_numbers": 0
+ },
+ {
+  "generated": "latex/ba_annotator_agreement_rows.tex",
+  "expected": "expected/tables/ba_annotator_agreement_rows.tex",
+  "paper_file": "appendix/appendix-b-supplementary-results.tex",
+  "label": "ba_annotator_agreement",
+  "skip_leading_numbers": 0
+ },
+ {
+  "generated": "latex/reasoning_tokens_grid_rows.tex",
+  "expected": "expected/tables/reasoning_tokens_grid_rows.tex",
+  "paper_file": "appendix/appendix-b-supplementary-results.tex",
+  "label": "reasoning_tokens_grid",
+  "skip_leading_numbers": 2
+ }
+]

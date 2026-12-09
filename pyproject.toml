@@ -1,0 +1,119 @@
+[project]
+name = "iotqa"
+version = "1.0.0"
+description = "Data and analysis code for the paper 'Not yet ready for prime time: LLMs struggle to answer IoT privacy questions' (PoPETs 2027)"
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy==2.3.5",
+    "pandas==2.3.3",
+    "scipy==1.16.3",
+    "statsmodels==0.14.5",
+    "scikit-learn==1.7.2",
+    "plotly==6.4.0",
+    "kaleido==1.2.0",
+    "requests==2.34.2",  # imported by the original No Context query script (pipeline/query_llm_no_context.py)
+]
+
+[project.optional-dependencies]
+# Walkthrough notebook (walkthrough.ipynb) in JupyterLab.
+notebook = [
+    "jupyterlab",
+    "ipykernel",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iotqa"]
+
+[tool.uv]
+# Versions of all other packages as in the environment where the results were checked.
+constraint-dependencies = [
+    "Jinja2==3.1.6",
+    "MarkupSafe==3.0.3",
+    "PyYAML==6.0.3",
+    "Pygments==2.19.2",
+    "anyio==4.12.1",
+    "appnope==0.1.4",
+    "asttokens==3.0.1",
+    "attrs==25.4.0",
+    "beautifulsoup4==4.14.3",
+    "bleach==6.3.0",
+    "certifi==2026.10.23",
+    "cffi==2.1.1",
+    "charset-normalizer==3.4.7",
+    "choreographer==1.2.1",
+    "comm==0.2.3",
+    "debugpy==1.8.17",
+    "defusedxml==0.7.1",
+    "executing==2.2.1",
+    "fastjsonschema==2.21.2",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "idna==3.20",
+    "iniconfig==2.3.0",
+    "ipykernel==7.1.0",
+    "ipython==9.7.0",
+    "ipython_pygments_lexers==1.1.1",
+    "jedi==0.19.2",
+    "joblib==1.5.2",
+    "jsonpointer==3.10",
+    "jsonschema-specifications==2025.9.1",
+    "jsonschema==4.25.1",
+    "jupyter_client==8.6.3",
+    "jupyter_core==5.9.1",
+    "jupyterlab_pygments==0.3.0",
+    "kaleido==1.2.0",
+    "logistro==2.0.1",
+    "matplotlib-inline==0.2.1",
+    "mistune==3.2.0",
+    "narwhals==2.12.0",
+    "nbclient==0.10.4",
+    "nbconvert==7.17.0",
+    "nbformat==5.10.4",
+    "numpy==2.3.5",
+    "orjson==3.13.0",
+    "packaging==25.0",
+    "pandas==2.3.3",
+    "pandocfilters==1.5.1",
+    "parso==0.8.5",
+    "patsy==1.0.2",
+    "pexpect==4.9.0",
+    "platformdirs==4.5.0",
+    "plotly==6.4.0",
+    "pluggy==1.6.0",
+    "prompt_toolkit==3.0.52",
+    "psutil==7.1.3",
+    "ptyprocess==0.7.0",
+    "pure_eval==0.2.3",
+    "pycparser==3.12",
+    "pytest-timeout==2.4.0",
+    "pytest==9.0.1",
+    "python-dateutil==2.9.0.post0",
+    "pytz==2025.2",
+    "pyzmq==27.1.0",
+    "referencing==0.37.0",
+    "requests==2.34.2",
+    "rpds-py==0.29.0",
+    "scikit-learn==1.7.2",
+    "scipy==1.16.3",
+    "simplejson==3.20.2",
+    "six==1.17.0",
+    "soupsieve==2.8.3",
+    "stack-data==0.6.3",
+    "statsmodels==0.14.5",
+    "threadpoolctl==3.6.0",
+    "tinycss2==1.4.0",
+    "tornado==6.5.2",
+    "traitlets==5.14.3",
+    "typing_extensions==4.15.0",
+    "tzdata==2025.2",
+    "urllib3==2.7.0",
+    "wcwidth==0.2.14",
+    "webencodings==0.5.1",
+]

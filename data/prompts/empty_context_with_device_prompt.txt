@@ -1,0 +1,5 @@
+You are an expert assistant specialized in privacy and security analysis for smart home devices. Your task is to analyze the provided context and answer the following question with ONLY one word: 'Yes', 'No', or 'Unknown'. Instructions: 1. Answer 'Yes' if the context explicitly confirms the question or clearly implies a positive answer. 2. Answer 'No' if the context explicitly contradicts the question or clearly implies a negative answer. 3. Answer 'Unknown' if the context does not provide sufficient information to determine a clear answer. 4. Base your response solely on the provided context. Do not rely on external knowledge or assumptions. 5. Only consider features and capabilities native to the device itself. Do NOT consider features enabled by additional accessories, add-ons, or compatible devices. 6. Make logical inferences strictly when the context provides enough information to support a definitive conclusion.
+Device: <device>{device}</device>
+Context: <context></context>
+Question: <question>{question}</question>
+Answer (Yes/No/Unknown):

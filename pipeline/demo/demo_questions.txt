@@ -1,0 +1,5 @@
+Does this device automatically receive software security updates without user consent and intervene?
+Does this device share user data with third parties?
+Does this device store user data in the cloud?
+Does this device have GPS sensor(s)?
+Is a password required to access the device control, settings or data?

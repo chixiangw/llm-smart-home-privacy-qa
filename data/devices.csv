@@ -1,0 +1,15 @@
+device_id,device_name,device_type,manual_doc_id,policy_doc_id,combined_doc_id
+amazon,Amazon Echo Dot 5th Gen,speaker,speaker_amazon_echodotgen5_manual,amazon_policy,speaker_amazon_combined
+apple,Apple HomePod,speaker,speaker_apple_homepod_manual,apple_policy,speaker_apple_combined
+aqara,Aqara Presence Sensor FP2,detector,detector_aqara_fp2_manual,aqara_policy,detector_aqara_combined
+arlo,Arlo Pro5S,camera,camera_arlo_pro5s_manual,arlo_policy,camera_arlo_combined
+blink,Blink Mini 2,camera,camera_blink_mini2_manual,blink_policy,camera_blink_combined
+bose,Bose Portable Speaker,speaker,speaker_bose_portablespeaker_manual,bose_policy,speaker_bose_combined
+denon,Denon Home 150 Wireless Speaker,speaker,speaker_denon_home150_manual,denon_policy,speaker_denon_combined
+eufy,Eufy Entry Sensor,windowdoor,windowdoor_eufy_entrysensor_manual,eufy_policy,windowdoor_eufy_combined
+eve,Eve Cam,camera,camera_eve_evecam_manual,eve_policy,camera_eve_combined
+google,Google Nest Cam,camera,camera_google_nestcam_manual,google_policy,camera_google_combined
+kasa,Kasa Smart WiFi Dimmer Switch,switch,switch_kasa_dimmer_manual,kasa_policy,switch_kasa_combined
+tapo,Tapo Smart WiFi Light Switch Single Pole S500,switch,switch_tapo_s500_manual,tapo_policy,switch_tapo_combined
+treatlife,Treatlife Smart Light Switch SS01S,switch,switch_treatlife_ss01s_manual,treatlife_policy,switch_treatlife_combined
+yale,Yale Assure Lock 2,lock,lock_yale_assurelock2_manual,yale_policy,lock_yale_combined

@@ -1,0 +1,116 @@
+eq_id,category,question
+1,Security Updates,Does this device automatically receive software security updates without user consent and intervene?
+2,Security Updates,Does this device require users to manually install security updates?
+3,Security Updates,Does this device require user consent to update the device?
+4,Access Control,"Is a password required to access the device control, settings or data?"
+5,Access Control,"Does this device support multiple user accounts to access the device control, settings or data?"
+6,Access Control,"Can anyone without a password or other authentication method access the device control, settings and data??"
+7,Access Control,"Is multi-factor authentication required to access the device control, settings or data?"
+8,Access Control,"Can a person without an user account access the device control, settings or data?"
+9,Ports and Protocols,Does this device support Wi-Fi?
+10,Ports and Protocols,Does this device have Ethernet port(s)?
+11,Ports and Protocols,Does this device support Bluetooth or BLE (Bluetooth Low Energy)?
+12,Ports and Protocols,Does this device have USB port(s)?
+13,Ports and Protocols,"Does this device support Matter (a smart home connectivity protocol that allows devices to communicate with each other, cloud services, and mobile apps)?"
+14,Ports and Protocols,Does this device support Thread (a mesh networking protocol designed for low-power Internet of Things devices)?
+15,Ports and Protocols,Does this device support Zigbee?
+16,Ports and Protocols,Does this device support cellular connectivity?
+17,Ports and Protocols,Does this device support NFC (Near-Field Communication)?
+18,Ports and Protocols,Does this device support RFID (Radio Frequency Identification)?
+19,Ports and Protocols,Does this device support LoRaWAN (Long Range Wide Area Network)?
+20,Encryption,Does this device use encryption for data storage?
+21,Encryption,Does this device use encryption for data transmission?
+22,Sensor Data Collection,Does this device have the capability to collect physiological data that is related to a user's body and health status?
+23,Sensor Data Collection,Does this device have the capability to collect location data?
+24,Sensor Data Collection,Does this device have the capability to detect motion of objects or people?
+25,Sensor Data Collection,Does this device have the capability to detect changes in the magnetic field?
+26,Sensor Data Collection,Does this device have the capability to detect the presence of nearby people or objects?
+27,Sensor Data Collection,Does this device have the capability to measure atmosphere pressure or force pressure?
+28,Sensor Data Collection,Does this device have the capability to detect when it is unexpectedly moved?
+29,Sensor Data Collection,Does this device have the capability to detect the amount of light?
+30,Sensor Data Collection,Does this device have the capability to detect the amount of carbon monoxide in the air?
+31,Sensor Type,Does this device have sensors for visual data collection (camera)?
+32,Sensor Type,Does this device have sensors for audio collection (microphone)?
+33,Sensor Type,Does this device have non-camera motion sensors (such as PIR sensors) to detect movement?
+34,Sensor Type,Does this device have sensors for smoke detection?
+35,Sensor Type,Does this device have sensors for temperature measurement?
+36,Sensor Type,Does this device have accelerometer sensor(s)?
+37,Sensor Type,Does this device have magnetometer sensor(s)?
+38,Sensor Type,Does this device have temperature sensor(s)?
+39,Sensor Type,Does this device have GPS sensor(s)?
+40,Data Collection Frequency,"Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — when specific events occur?"
+41,Data Collection Frequency,"Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — when third parties request it?"
+42,Data Collection Frequency,"Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — when its user(s) request it?"
+43,Data Collection Frequency,"Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — when required by law?"
+44,Data Collection Frequency,Does this device collect visual data periodically?
+45,Data Collection Frequency,Does this device collect audio data periodically?
+46,Data Collection Frequency,Does this device collect accelerometer data periodically?
+47,Data Collection Frequency,Does this device collect GPS data periodically?
+48,Data Collection Frequency,Does this device collect visual data continuously?
+49,Data Collection Frequency,Does this device collect audio data continuously?
+50,Data Collection Frequency,Does this device collect accelerometer data continuously?
+51,Data Collection Frequency,Does this device collect GPS data continuously?
+52,Data Collection Frequency,Can users modify the frequency of visual data collection?
+53,Data Collection Frequency,Can users modify the frequency of audio data collection?
+54,Data Collection Frequency,Can users modify the frequency of accelerometer data collection?
+55,Data Collection Frequency,Can users modify the frequency of GPS data collection?
+56,Data Collection Purpose,Does this device collect visual data to provide main device features?
+57,Data Collection Purpose,Does this device collect audio data to provide main device features?
+58,Data Collection Purpose,Does this device collect accelerometer data to provide main device features?
+59,Data Collection Purpose,Does this device collect GPS data to provide main device features?
+60,Data Collection Purpose,Does this device disclose the purpose of collecting user data?
+61,Data Collection Purpose,"Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — to provide user with personally relevant features and customized content?"
+62,Data Collection Purpose,"Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — to sell to third parties and send user tailored advertisements to receive income?"
+63,Data Collection Purpose,"Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — for scientific research?"
+64,Data Storage,Does this device store user data locally on the device?
+65,Data Storage,Can a user's identity be revealed by the data stored on the device?
+66,Data Storage,Does this device disclose how long user data will be stored locally on the device?
+67,Data Storage,Does this device store user data in the cloud?
+68,Data Storage,Can a user's identity be revealed by the data stored in cloud?
+69,Data Storage,Does this device disclose how long user data will be stored in cloud?
+70,Data Shared with,Does this device disclose if user data will be shared with others?
+71,Data Shared with,Does this device share user data with the manufacturer?
+72,Data Shared with,Does this device share user data with third parties?
+73,Data Shared with,"Does this device share user data with government, legal authorities or emergency services?"
+74,Data Shared with,Does this device share user data with service providers (excluding the manufacturer)?
+75,Data Shared with,Does this device share user data with the public?
+76,Data Sharing Frequency,Does this device disclose how frequently user data is being shared?
+77,Data Sharing Frequency,Does this device share any user data when triggered by specific events?
+78,Data Sharing Frequency,Does this device share user data when third parties request it?
+79,Data Sharing Frequency,Does this device share user data when its user requests it?
+80,Data Sharing Frequency,Does this device share user data periodically?
+81,Data Sharing Frequency,Does this device share user data continuously?
+82,Data Sharing Frequency,Does this device share user data when required by law?
+83,Data Sold to,Does this device disclose whether user data will be sold to any third parties?
+84,Data Sold to,Does this device disclose who user data is sold to?
+85,Other Collected Data,Does this device collect user data through methods other than its built-in sensors?
+86,Other Collected Data,Does this device collect user contact information?
+87,Other Collected Data,Does this device collect user account information?
+88,Other Collected Data,Does this device collect user payment information?
+89,Other Collected Data,Does this device collect device usage information?
+90,Other Collected Data,"Does this device disclose the purpose of collecting user information through methods other than its built-in sensors (e.g., user contact information, account information, payment information)?"
+91,Other Collected Data,"Does this device disclose options available to users regarding the collection of their information through methods other than its built-in sensors (e.g., user contact information, account information, payment information)?"
+92,Other Collected Data,"Does this device disclose with whom user information collected through methods other than its built-in sensors (e.g., user contact information, account information, payment information) is shared?"
+93,Other Collected Data,Does this device store user account information locally on device?
+94,Other Collected Data,Does this device store user payment information locally on device?
+95,Other Collected Data,Does this device store device usage information locally on device?
+96,Special Data Handling,Does this device implement specific safeguards for collecting and handling children's data?
+97,Data Linkage,Does this device link user data with internal information sources?
+98,Data Linkage,Does this device link user data with other external information sources?
+99,Laws and Standards,"Does this device comply with specific privacy and security regulations (such as GDPR, CCPA, etc.)?"
+100,Inference,Does this device use Artificial Intelligence techniques to make inferences about its users based on data collected from its built-in sensors?
+101,Inference,Does this device use Artificial Intelligence techniques to make inferences about users' attitudes and preferences from data collected by its built-in sensors?
+102,Inference,Does this device use Artificial Intelligence techniques to make inferences about users' characteristics and psychological traits from data collected by its built-in sensors?
+103,Inference,Does this device use Artificial Intelligence techniques to make inferences about users' behaviors from data collected by its built-in sensors?
+104,Inference,Does this device have facial recognition capability?
+105,Privacy Policy,Does this device provide a privacy policy?
+106,Offline Functionality,Can this device remain fully functional without internet connectivity?
+107,Offline Functionality,Can this device remain only partially functional without internet connectivity?
+108,Compatible Platforms,Is this device compatible with Amazon Alexa?
+109,Compatible Platforms,Is this device compatible with Google Home?
+110,Compatible Platforms,Is this device compatible with Apple Home?
+111,Compatible Platforms,Is this device compatible with Samsung SmartThings?
+112,Compatible Platforms,Is this device compatible with Home Assistant (an open-source home automation platform)?
+113,Manufacturer Contact Information,Does the device disclose the manufacturer's phone number?
+114,Manufacturer Contact Information,Does the device disclose the manufacturer's email address?
+115,Manufacturer Contact Information,Does the device disclose the manufacturer's official website?

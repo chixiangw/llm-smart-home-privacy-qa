@@ -1,0 +1,1 @@
+[Placeholder. The real device documents are third-party copyrighted works and are not included in the artifact; data/documents.csv lists them. In replay mode, the dummy model does not read the prompt.]

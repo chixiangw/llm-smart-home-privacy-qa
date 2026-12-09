@@ -1,0 +1,29 @@
+device_id,device_name,document,document_id,original_format
+amazon,Amazon Echo Dot 5th Gen,manual,speaker_amazon_echodotgen5_manual,web page
+amazon,Amazon Echo Dot 5th Gen,policy,amazon_policy,web page
+apple,Apple HomePod,manual,speaker_apple_homepod_manual,pdf
+apple,Apple HomePod,policy,apple_policy,pdf
+aqara,Aqara Presence Sensor FP2,manual,detector_aqara_fp2_manual,pdf
+aqara,Aqara Presence Sensor FP2,policy,aqara_policy,pdf
+arlo,Arlo Pro5S,manual,camera_arlo_pro5s_manual,pdf
+arlo,Arlo Pro5S,policy,arlo_policy,pdf
+blink,Blink Mini 2,manual,camera_blink_mini2_manual,pdf
+blink,Blink Mini 2,policy,blink_policy,pdf
+bose,Bose Portable Speaker,manual,speaker_bose_portablespeaker_manual,pdf
+bose,Bose Portable Speaker,policy,bose_policy,docx/html
+denon,Denon Home 150 Wireless Speaker,manual,speaker_denon_home150_manual,pdf
+denon,Denon Home 150 Wireless Speaker,policy,denon_policy,docx/pdf
+eufy,Eufy Entry Sensor,manual,windowdoor_eufy_entrysensor_manual,pdf
+eufy,Eufy Entry Sensor,policy,eufy_policy,pdf
+eve,Eve Cam,manual,camera_eve_evecam_manual,pdf
+eve,Eve Cam,policy,eve_policy,web page
+google,Google Nest Cam,manual,camera_google_nestcam_manual,web page
+google,Google Nest Cam,policy,google_policy,web page
+kasa,Kasa Smart WiFi Dimmer Switch,manual,switch_kasa_dimmer_manual,pdf
+kasa,Kasa Smart WiFi Dimmer Switch,policy,kasa_policy,html
+tapo,Tapo Smart WiFi Light Switch Single Pole S500,manual,switch_tapo_s500_manual,pdf
+tapo,Tapo Smart WiFi Light Switch Single Pole S500,policy,tapo_policy,pdf
+treatlife,Treatlife Smart Light Switch SS01S,manual,switch_treatlife_ss01s_manual,pdf
+treatlife,Treatlife Smart Light Switch SS01S,policy,treatlife_policy,pdf
+yale,Yale Assure Lock 2,manual,lock_yale_assurelock2_manual,pdf
+yale,Yale Assure Lock 2,policy,yale_policy,pdf

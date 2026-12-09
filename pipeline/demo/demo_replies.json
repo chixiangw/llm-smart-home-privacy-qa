@@ -1,0 +1,27 @@
+{
+  "question1": [
+    "Yes",
+    "Yes",
+    "Yes"
+  ],
+  "question2": [
+    "No",
+    "No",
+    "Unknown"
+  ],
+  "question3": [
+    "Yes",
+    "No",
+    "Unknown"
+  ],
+  "question4": [
+    "I cannot tell from the context.",
+    "Unknown",
+    "Unknown"
+  ],
+  "question5": [
+    "Unknown",
+    "Unknown",
+    "Yes"
+  ]
+}

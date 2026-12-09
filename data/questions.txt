@@ -1,0 +1,115 @@
+Does this device automatically receive software security updates without user consent and intervene?
+Does this device require users to manually install security updates?
+Does this device require user consent to update the device?
+Is a password required to access the device control, settings or data?
+Does this device support multiple user accounts to access the device control, settings or data?
+Can anyone without a password or other authentication method access the device control, settings and data??
+Is multi-factor authentication required to access the device control, settings or data?
+Can a person without an user account access the device control, settings or data?
+Does this device support Wi-Fi?
+Does this device have Ethernet port(s)?
+Does this device support Bluetooth or BLE (Bluetooth Low Energy)?
+Does this device have USB port(s)?
+Does this device support Matter (a smart home connectivity protocol that allows devices to communicate with each other, cloud services, and mobile apps)?
+Does this device support Thread (a mesh networking protocol designed for low-power Internet of Things devices)?
+Does this device support Zigbee?
+Does this device support cellular connectivity?
+Does this device support NFC (Near-Field Communication)?
+Does this device support RFID (Radio Frequency Identification)?
+Does this device support LoRaWAN (Long Range Wide Area Network)?
+Does this device use encryption for data storage?
+Does this device use encryption for data transmission?
+Does this device have the capability to collect physiological data that is related to a user's body and health status?
+Does this device have the capability to collect location data?
+Does this device have the capability to detect motion of objects or people?
+Does this device have the capability to detect changes in the magnetic field?
+Does this device have the capability to detect the presence of nearby people or objects?
+Does this device have the capability to measure atmosphere pressure or force pressure?
+Does this device have the capability to detect when it is unexpectedly moved?
+Does this device have the capability to detect the amount of light?
+Does this device have the capability to detect the amount of carbon monoxide in the air?
+Does this device have sensors for visual data collection (camera)?
+Does this device have sensors for audio collection (microphone)?
+Does this device have non-camera motion sensors (such as PIR sensors) to detect movement?
+Does this device have sensors for smoke detection?
+Does this device have sensors for temperature measurement?
+Does this device have accelerometer sensor(s)?
+Does this device have magnetometer sensor(s)?
+Does this device have temperature sensor(s)?
+Does this device have GPS sensor(s)?
+Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — when specific events occur?
+Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — when third parties request it?
+Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — when its user(s) request it?
+Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — when required by law?
+Does this device collect visual data periodically?
+Does this device collect audio data periodically?
+Does this device collect accelerometer data periodically?
+Does this device collect GPS data periodically?
+Does this device collect visual data continuously?
+Does this device collect audio data continuously?
+Does this device collect accelerometer data continuously?
+Does this device collect GPS data continuously?
+Can users modify the frequency of visual data collection?
+Can users modify the frequency of audio data collection?
+Can users modify the frequency of accelerometer data collection?
+Can users modify the frequency of GPS data collection?
+Does this device collect visual data to provide main device features?
+Does this device collect audio data to provide main device features?
+Does this device collect accelerometer data to provide main device features?
+Does this device collect GPS data to provide main device features?
+Does this device disclose the purpose of collecting user data?
+Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — to provide user with personally relevant features and customized content?
+Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — to sell to third parties and send user tailored advertisements to receive income?
+Does this device collect any user data — such as visual, audio, accelerometer, motion, temperature, or GPS data — for scientific research?
+Does this device store user data locally on the device?
+Can a user's identity be revealed by the data stored on the device?
+Does this device disclose how long user data will be stored locally on the device?
+Does this device store user data in the cloud?
+Can a user's identity be revealed by the data stored in cloud?
+Does this device disclose how long user data will be stored in cloud?
+Does this device disclose if user data will be shared with others?
+Does this device share user data with the manufacturer?
+Does this device share user data with third parties?
+Does this device share user data with government, legal authorities or emergency services?
+Does this device share user data with service providers (excluding the manufacturer)?
+Does this device share user data with the public?
+Does this device disclose how frequently user data is being shared?
+Does this device share any user data when triggered by specific events?
+Does this device share user data when third parties request it?
+Does this device share user data when its user requests it?
+Does this device share user data periodically?
+Does this device share user data continuously?
+Does this device share user data when required by law?
+Does this device disclose whether user data will be sold to any third parties?
+Does this device disclose who user data is sold to?
+Does this device collect user data through methods other than its built-in sensors?
+Does this device collect user contact information?
+Does this device collect user account information?
+Does this device collect user payment information?
+Does this device collect device usage information?
+Does this device disclose the purpose of collecting user information through methods other than its built-in sensors (e.g., user contact information, account information, payment information)?
+Does this device disclose options available to users regarding the collection of their information through methods other than its built-in sensors (e.g., user contact information, account information, payment information)?
+Does this device disclose with whom user information collected through methods other than its built-in sensors (e.g., user contact information, account information, payment information) is shared?
+Does this device store user account information locally on device?
+Does this device store user payment information locally on device?
+Does this device store device usage information locally on device?
+Does this device implement specific safeguards for collecting and handling children's data?
+Does this device link user data with internal information sources?
+Does this device link user data with other external information sources?
+Does this device comply with specific privacy and security regulations (such as GDPR, CCPA, etc.)?
+Does this device use Artificial Intelligence techniques to make inferences about its users based on data collected from its built-in sensors?
+Does this device use Artificial Intelligence techniques to make inferences about users' attitudes and preferences from data collected by its built-in sensors?
+Does this device use Artificial Intelligence techniques to make inferences about users' characteristics and psychological traits from data collected by its built-in sensors?
+Does this device use Artificial Intelligence techniques to make inferences about users' behaviors from data collected by its built-in sensors?
+Does this device have facial recognition capability?
+Does this device provide a privacy policy?
+Can this device remain fully functional without internet connectivity?
+Can this device remain only partially functional without internet connectivity?
+Is this device compatible with Amazon Alexa?
+Is this device compatible with Google Home?
+Is this device compatible with Apple Home?
+Is this device compatible with Samsung SmartThings?
+Is this device compatible with Home Assistant (an open-source home automation platform)?
+Does the device disclose the manufacturer's phone number?
+Does the device disclose the manufacturer's email address?
+Does the device disclose the manufacturer's official website?
