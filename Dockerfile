@@ -1,5 +1,5 @@
-# Environment for the artifact of "Not yet ready for prime time: LLMs struggle to answer IoT privacy
-# questions" (PoPETs 2027). Build:  docker build -t iotqa .
+# Environment for the artifact of "Not Yet Ready for Prime Time: LLMs Struggle to Answer IoT Privacy
+# Questions" (PoPETs 2027). Build:  docker build -t iotqa .
 # Run all analyses:  docker run --rm -v "$PWD/outputs:/artifact/outputs" iotqa ./reproduce.sh
 
 # Python 3.12.6 on Debian 12, pinned by digest (amd64 and arm64).

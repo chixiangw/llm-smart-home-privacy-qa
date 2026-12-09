@@ -1,7 +1,7 @@
 [project]
 name = "iotqa"
 version = "1.0.0"
-description = "Data and analysis code for the paper 'Not yet ready for prime time: LLMs struggle to answer IoT privacy questions' (PoPETs 2027)"
+description = "Data and analysis code for the paper 'Not Yet Ready for Prime Time: LLMs Struggle to Answer IoT Privacy Questions' (PoPETs 2027)"
 readme = "README.md"
 license = "PolyForm-Noncommercial-1.0.0"
 requires-python = "==3.12.*"
