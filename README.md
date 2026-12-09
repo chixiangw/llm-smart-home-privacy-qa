@@ -1,7 +1,5 @@
 # Not Yet Ready for Prime Time: LLMs Struggle to Answer IoT Privacy Questions
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chixiangw/llm-smart-home-privacy-qa/blob/main/walkthrough.ipynb)
-
 This repository is the artifact of the paper "Not Yet Ready for Prime Time: LLMs Struggle to Answer IoT Privacy Questions" (Proceedings on Privacy Enhancing Technologies, 2027, issue 2).
 It contains the ground-truth dataset, the responses of 10 LLMs to 115 privacy and security questions about 14 smart-home devices, the code that queried the LLMs, and the code that reproduces the paper's tables and figures.
 [ARTIFACT-APPENDIX.md](ARTIFACT-APPENDIX.md) describes the evaluation for the PoPETs artifact badges.
@@ -57,7 +55,7 @@ docker run --rm -p 8888:8888 -v "$PWD/outputs:/artifact/outputs" iotqa jupyter l
 ### Run time and expected output
 
 On a laptop, `reproduce.sh` takes 5 to 10 minutes, and the walkthrough notebook about 6 minutes.
-On Google Colab, the walkthrough notebook takes about 20 minutes, including the setup.
+On Google Colab, the whole notebook takes about 20 minutes, including the setup.
 A successful run ends with the message `All checks passed.`, and `outputs/comparison_report.md` lists every check.
 The figures are not compared automatically.
 
@@ -111,7 +109,7 @@ For the No Context condition, only the counts of the replies were stored, not th
 ## AI use
 
 We prepared this artifact with the assistance of Claude Opus 5.5 and GPT Astra 6.2 (December 2026).
-These models helped to convert our original Jupyter notebooks and Python code into organized and clean scripts and files, to remove unnecessary comments from the original code, to add comments that explain each script, to write supporting files such as `setup.sh`, and to check that the artifact reproduces the values in the paper.
+These models helped to convert our original Jupyter notebooks and Python code into organized and clean scripts and files, remove unnecessary comments from the original code, add comments that explain each script, set up the environment for Colab, write supporting files such as `setup.sh`, and check that the artifact reproduces the values in the paper.
 The authors reviewed all outputs and are responsible for the accuracy and integrity of the artifact.
 
 ## License
