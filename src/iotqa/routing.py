@@ -1,5 +1,4 @@
-"""Per-EQ document selection (Section 7.5, Table 4), re-implemented from
-code_new/optimized_routing/per_eq_routing_analysis.ipynb and extended for E7.
+"""Per-question document selection.
 
 Selection rule (unchanged): for each EQ, choose the document (Policy, Manual, Combined) with the
 highest standard accuracy on the training cases; ties go to Policy (Policy is tried first and is

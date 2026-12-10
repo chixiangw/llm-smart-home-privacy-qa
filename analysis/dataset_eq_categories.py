@@ -1,8 +1,4 @@
-"""Appendix figure: number of Essential Questions in each category.
-
-Generated from the cells [0, 1] of the authors' notebook code_new/plot/code/analysis_eq_categories.ipynb; the cell code is unchanged except
-for data loading (released data through iotqa.legacy) and output paths.
-"""
+"""Appendix figure: number of Essential Questions in each category."""
 import warnings
 
 import numpy as np
@@ -116,5 +112,3 @@ fig.update_yaxes(
 fig.show()
 
 rc.save_fig(fig, OUT / "analysis_eq_categories.pdf", scale=2)
-
-# plotly.io.write_image(fig, "../figures/analysis_eq_categories_plotlyio.pdf", "pdf", width=800, height=600)

@@ -1,8 +1,4 @@
-"""Appendix figure: balanced accuracy per device for each context condition (mean over the 10 LLMs).
-
-Generated from the cells [0, 1, 2, 3] of the authors' notebook per device/per_device.ipynb; the cell code is unchanged except
-for data loading (released data through iotqa.legacy) and output paths.
-"""
+"""Appendix figure: balanced accuracy per device for each context condition (mean over the 10 LLMs)."""
 import warnings
 
 import numpy as np
@@ -85,19 +81,13 @@ DOC_TYPE_DISPLAY = {
 #     "combined": "#E15759",
 #     "no context": "#B07AA1",
 # }
-# [2026-12-04 camera-ready palette] One color per context document, shared with Figures 7 and 8 (and suggested for
-# Figures 1 and 2): Policy = blue, Manual = amber, Combined = teal, No Context = neutral grey
-# (no document). Replaces the Dark2 colorway that is commented out in update_layout below.
-# Validator (Machado 2009 simulation, OKLab x100), adjacent bars: worst CVD dE 11.4, worst normal-vision dE 16.9.
 DOC_TYPE_COLORS_2026DEC = {
     "policy": "#2F6CA8",
     "manual": "#E3A239",
     "combined": "#2E9A87",
     "no context": "#A9B2BD",
 }
-# [2026-12-04 round 2: Okabe-Ito, option B]
-# Original Okabe-Ito colors, same meaning as in Figure 8 option B, with the same color -> hatch pairs as
-# Figures 7 and 8. No Context grey #C8C8C8 (a darker grey, #9E9E9E, is too close to pink under deuteranopia).
+# The colors and hatches match Figures 7 and 8.
 # Set USE_HATCH_OKABE = False to drop the hatches and keep only the colors.
 DOC_TYPE_COLORS_OKABE = {
     "policy": "#009E73",
@@ -139,9 +129,8 @@ def balanced_accuracy_3class(y_true, y_pred) -> float:
     valid = y_true.notna() & y_pred.notna()
     if valid.sum() == 0:
         return np.nan
-    # return recall_score(y_true[valid], y_pred[valid], labels=CLASSES, average="macro", zero_division=0)  # before 2026-12-09: a class absent from the ground truth counted as recall 0
-    # [2026-12-09] Average recall over the classes present in the ground truth, as in all other results
-    # (only the Eufy manual lacks a class: it has no "No" label).
+
+    # Average recall over the classes present in the ground truth.
     present = sorted(y_true[valid].unique())
     return recall_score(y_true[valid], y_pred[valid], labels=present, average="macro", zero_division=0)
 
@@ -240,8 +229,7 @@ for doc_type in DOC_TYPE_ORDER:
             y=y_vals,
             error_y=dict(type="data", array=err_vals, visible=True),
             # marker=dict(color=DOC_TYPE_COLORS[doc_type]),
-            # marker=dict(color=DOC_TYPE_COLORS_2026DEC[doc_type]),  # [2026-12-04 camera-ready palette] first proposal
-            marker=dict(  # [2026-12-04 round 2: Okabe-Ito, option B]
+            marker=dict(
                 color=DOC_TYPE_COLORS_OKABE[doc_type],
                 pattern=dict(shape=DOC_TYPE_HATCH_OKABE[doc_type] if USE_HATCH_OKABE else "", **OKABE_HATCH),
             ),
@@ -260,7 +248,6 @@ fig.update_layout(
     width=1480,
     height=480,
     margin=dict(l=70, r=40, t=20, b=100),
-    # colorway= px.colors.qualitative.Dark2,  # [2026-12-04 camera-ready palette] previous palette; colors are now set per trace
     # plot_bgcolor="#FAFAF7",
     # paper_bgcolor="#FAFAF7",
 )
@@ -272,12 +259,8 @@ summary.sort_values(["doc_type", "mean_ba"], ascending=[True, False]).head(20)
 
 
 # %% Notebook cell 3
-# save this fig as PDF, with scale 2, in the same directory of this notebook
 
 output_dir = OUT
 
 output_dir.mkdir(parents=True, exist_ok=True)
-# rc.save_fig(fig, output_dir / "per_device_ba.pdf", scale=2)  # previous palette (file in the paper before 2026-12-04)
-# rc.save_fig(fig, output_dir / "per_device_ba_20261204.pdf", scale=2)  # [2026-12-04 camera-ready palette] first proposal
-# rc.save_fig(fig, output_dir / "per_device_ba_20261204_okabe.pdf", scale=2)  # [2026-12-04 round 2: Okabe-Ito, option B]
-rc.save_fig(fig, output_dir / "per_device_ba_20261209.pdf", scale=2)  # [2026-12-09] Okabe-Ito option B; Eufy manual recall over present classes
+rc.save_fig(fig, output_dir / "per_device_ba_20261209.pdf", scale=2)

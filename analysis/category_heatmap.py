@@ -1,18 +1,6 @@
-"""E8-f. Figure 5 candidate for author review (2026-11-12). Derived folder only; the paper is not changed.
-
-Same values as the published figure (matched reference): Delta BA = BA(context) - BA(No Context)
-per EQ category and LLM; the last column is the median over the ten LLMs.
-
-Changes that aim at the reviewer's comment that the figure is dense:
-1. Rows are grouped by the result of the published Manual-versus-Policy test (Table 11, one-sided
-   Wilcoxon over the ten LLMs, p < 0.05): Policy more accurate, no significant difference, Manual
-   more accurate (Policy first, as in the other figures and tables). Rows ascend in the median of
-   (Manual - Policy).
-2. The median column is separated from the LLM tiles and wider; its values have two decimals.
-3. The LLM columns follow the brand order of the other figures.
-4. Larger fonts relative to the figure size (the figure is designed at its print aspect ratio).
-
-Run from this folder: python e8f_fig5_candidate_src.py
+"""Figure 5 shows the change in balanced accuracy from No Context for each question category
+and model. Rows are grouped by the one-sided Wilcoxon test comparing Manual and Policy
+across the ten models (Table 11), then ordered by the median paired difference.
 """
 import sys
 import warnings

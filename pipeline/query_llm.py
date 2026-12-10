@@ -2,17 +2,14 @@
 # ARTIFACT COPY. This is the query script used for the paper, with marked changes:
 #   [ARTIFACT-OFF]      original lines that call online LLMs, commented out (not deleted);
 #   [ARTIFACT-DUMMY]    added lines that use the dummy model (pipeline/dummy_model.py) instead;
-# Comment lines that named the author or described how the usage text was written were removed.
-# All other lines are unchanged. To query the real LLMs again: delete the [ARTIFACT-DUMMY] lines,
+# To query the online models, delete the [ARTIFACT-DUMMY] lines,
 # uncomment the [ARTIFACT-OFF] lines, install the packages that these lines import, and set the API keys
 # as environment variables.
 # ------------------------------------------------------------------------------------------------
 
 # Query Langchain Dartmouth
 
-# Check run_in_batches.sh for specific parameters and commands to run this script.
-
-# The sets of paramaters in: ../files/parameters_sets/
+# See pipeline/demo/run_demo.sh for a working example.
 
 import os
 import sys

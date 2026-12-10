@@ -32,7 +32,7 @@ The Institutional Review Board of the authors' institution reviewed the annotati
 We paid the student annotators US$18 per hour and the independent expert US$22 per hour.
 
 The user manuals and privacy policies are third-party copyrighted documents, so the artifact does not include them.
-In the released free text (LLM replies, annotator notes, and audit explanations), passages copied from the documents are replaced with "[document text removed]".
+In the released free text (LLM replies, annotator notes, and audit explanations), the marker "[document text removed]" identifies removed passages. Some annotation notes retain excerpts from public support pages.
 The audit files give the number of quotes instead of the quote text.
 
 ## Basic Requirements
@@ -193,7 +193,7 @@ In these copies, the lines that call the online LLMs are commented out (marked `
 The header of `pipeline/query_llm.py` explains how to restore the online queries.
 The dummy model makes no network call.
 It returns either replies written in advance (demo) or the replies that the real models gave (replay).
-The query scripts of the empty-context control (`pipeline/empty_context/`) and the GPT-5 audit (`pipeline/audit/`) are included unchanged, but they need API keys and are not run.
+The query scripts of the empty-context control (`pipeline/empty_context/`) and the GPT-5 audit (`pipeline/audit/`) are included for reference. They require API keys and separate collection inputs. The artifact does not run them.
 
 ```bash
 # Without Docker

@@ -1,8 +1,4 @@
-"""Figure 3 (balanced accuracy per LLM and context condition) and the appendix table of the values.
-
-Generated from the cells [2, 3, 6] of the authors' notebook overall_eval/all_eqs_boxplot.ipynb; the cell code is unchanged except
-for data loading (released data through iotqa.legacy) and output paths.
-"""
+"""Figure 3 (balanced accuracy per LLM and context condition) and the appendix table of the values."""
 import warnings
 
 import numpy as np
@@ -26,9 +22,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 # ---------------------------------------------------------------------------------------------
-# Shared config for the restyled variants. Nothing above this cell is touched.
-# Same source columns and same .iloc[0:14] device rows as the original figure, so every box
-# summarizes exactly the same 14 numbers.
+# Each box summarizes the balanced accuracy values for the 14 devices.
 # ---------------------------------------------------------------------------------------------
 
 df_all_ba = legacy.all_ba()
@@ -58,9 +52,7 @@ CONDITIONS = [c for c, _ in CONDITION_COLS]
 
 # --- Palettes ---------------------------------------------------------------------------------
 # Pick one by changing the STYLE assignment at the bottom of this block.
-# Entries are (fill, outline, hatch). Nothing in the notebook reads the hatch now that the
-# patterned variant has been removed; it is kept so the palettes stay drop-in compatible if
-# that variant comes back, and it is identical across all three palettes.
+# Each palette entry contains the fill color, outline color and hatch.
 #
 # Separation was measured by simulating protanopia and deuteranopia (Machado et al. 2009,
 # severity 1.0) and taking CIE Lab distances over all 45 pairs under normal vision and both
@@ -157,7 +149,6 @@ PALETTE_TOL_MUTED_CANONICAL = {
 # <<< switch the active palette here >>>
 STYLE = PALETTE_MATTE
 
-# Wider and shorter than the original 1300x500, which is the point of the restyle.
 FIG_WIDTH, FIG_HEIGHT = 1500, 460
 
 Y_AXIS = dict(
@@ -256,7 +247,7 @@ conditions = [
     ('No Context', '{m}_3way_nocontext_new'),
 ]
 
-# Column headers, in the row order of all_ba.csv (= the order of Table "devicestats" in the paper).
+# Device order follows the device statistics table in the paper.
 devices = ['Amazon', 'Apple', 'Aqara', 'Arlo', 'Blink', 'Bose', 'Denon',
            'Eufy', 'Eve', 'Google', 'Kasa', 'Tapo', 'Treatlife', 'Yale']
 assert len(df_all_ba['device'].iloc[0:14]) == len(devices)

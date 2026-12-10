@@ -1,5 +1,5 @@
 # %% [markdown]
-# # E6. Label changes across conditions and the common reference (C1-a to C1-d)
+# Label changes across conditions and evaluation against a common reference.
 #
 # - E6-a: Policy versus Combined on `S_same` (1,448 cases where Policy GT = Combined GT).
 # - E6-b: `S_manual_adds` (157 cases where only the manual answers) and `S_conflict` (5 cases).
@@ -222,7 +222,7 @@ def heat(ref, title_suffix, path):
     rc.save_fig(fig, path, man)
     return fig
 
-heat("common", "common reference: every condition scored against Combined GT; draft, not for the paper",
+heat("common", "common reference: every condition scored against Combined GT; sensitivity analysis",
      OUT / "e6d_fig5_common_reference_draft.pdf").show()
 
 # %% [markdown]

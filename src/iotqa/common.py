@@ -308,7 +308,7 @@ def error_type(gt, pred) -> np.ndarray:
 
 
 def error_rates(gt, pred) -> dict:
-    """Counts and rates with opportunity denominators (plan Section 1.3)."""
+    """Counts and rates with opportunity denominators."""
     g = np.asarray(gt, dtype=float)
     et = error_type(g, pred)
     n_unk = int(np.sum(g == UNK))
@@ -362,7 +362,7 @@ def score_table(df: pd.DataFrame, conds=CONDITIONS, models=MODELS, reference: st
 
 
 # ---------------------------------------------------------------------------
-# Subsets (plan Section 1.3)
+# Subsets
 # ---------------------------------------------------------------------------
 
 

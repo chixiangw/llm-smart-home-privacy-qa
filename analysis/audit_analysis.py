@@ -1,8 +1,4 @@
-"""Section 7.3 (failure-mechanism audit of GPT-5 and GPT-5 mini) and the reasoning-token table (Appendix B.9).
-
-Generated from the cells [0, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13] of the authors' notebook code_new/plot_new/code/failure_analysis/step3_evidence_audit_analysis.ipynb; the cell code is unchanged except
-for data loading (released data through iotqa.legacy) and output paths.
-"""
+"""Section 7.3 (failure-mechanism audit of GPT-5 and GPT-5 mini) and the reasoning-token table (Appendix B.9)."""
 import warnings
 
 import numpy as np
@@ -503,12 +499,10 @@ for model_name in ['gpt-5', 'gpt-5-mini']:
           f"{m_none}/{len(m_quotes)} none-matched "
           f"({m_none/len(m_quotes)*100:.1f}%)")
 
-print(f"\nNote: Unmatched quotes may be minor paraphrasing rather than hallucination. "
-      f"The 120-case manual review will verify.")
+print(f"\nNote: An unmatched quote may be a paraphrase.")
 
 
 # %% Notebook cell 13
-# Save all figures to paper/figs/gpt5vsgpt5mini/
 FIG_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 rc.save_fig(fig_stability, FIG_OUTPUT_DIR / "answer_stability_by_pool.pdf", scale=2)

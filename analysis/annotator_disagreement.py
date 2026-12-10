@@ -1,5 +1,5 @@
 # %% [markdown]
-# # E5. Annotator disagreement versus model error, all 10 LLMs (D2-a, E4-b; editors' item 6)
+# Annotator disagreement and model error across ten LLMs.
 #
 # Agreement status (primary): the two annotators' three-way labels are equal. For Combined and No
 # Context a case is "agreed" only if both the Manual pair and the Policy pair agreed. Continuity
@@ -10,10 +10,7 @@
 #   odds ratio for "disagreed" with a device-bootstrap interval.
 # - E5-c: concentration of errors on disagreed cases.
 # - E5-d: error-type composition on agreed versus disagreed cases.
-# E5-e needs the expert labels (E3) and is not run.
-#
-# Wording rule for the paper: these are associations ("LLM errors were more frequent on cases where
-# annotators disagreed"), not causes.
+# These comparisons measure associations.
 
 # %%
 import sys, json, warnings

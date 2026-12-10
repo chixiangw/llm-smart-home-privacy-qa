@@ -2,44 +2,14 @@
 # ARTIFACT COPY. This is the query script used for the paper, with marked changes:
 #   [ARTIFACT-OFF]      original lines that call online LLMs, commented out (not deleted);
 #   [ARTIFACT-DUMMY]    added lines that use the dummy model (pipeline/dummy_model.py) instead;
-# Comment lines that named the author or described how the usage text was written were removed.
-# All other lines are unchanged. To query the real LLMs again: delete the [ARTIFACT-DUMMY] lines,
+# To query the online models, delete the [ARTIFACT-DUMMY] lines,
 # uncomment the [ARTIFACT-OFF] lines, install the packages that these lines import, and set the API keys
 # as environment variables.
 # ------------------------------------------------------------------------------------------------
 
+"""Query a model without context and save the responses as JSON.
+See pipeline/demo/run_demo.sh for a working example with the dummy model.
 """
-This script queries the Langchain Dartmouth model with specified parameters and saves the results in a JSON file, for no given context.
-
-Usage:
-    python3 query_llm_no_context.py <model_name> <prompt_template_dir> <devices_path> <questions_dir> <results_folder_dir> <chunking> <chunks_dir> <num_of_each_request>
-
-Arguments:
-    model_name: The name of the model to use. 
-        - options: ["llama_31_8b", "llama_32_11b_vision"]
-    prompt_template_dir: The directory of the prompt template file.
-    devices_path: The path of the devices list file.
-    questions_dir: The directory of the questions list file. "task_info/boolean_questions_3wayans/no_context_prompt_3wayans.txt"
-    results_folder_dir: The directory to save the results.
-    chunking: The chunking method to use (e.g., "no_context").
-    chunks_dir: The directory of the chunks (e.g., "no_context").
-    num_of_each_request: The number of times to repeat each request.
-
-Example:
-    python3 query_llm_no_context.py "gpt-5" "../../data/task_info/prompt_templates/boolean_questions_3wayans/no_context_prompt_3wayans.txt" "../../data/task_info/device_list.txt"  "../../data/task_info/boolean_question_list.txt" "../../data/results/no_context_new/3wayans/" "no_context"  “no_context” 0 3
-"""
-
-# Usage 1: two devices, not recommended
-# python3 query_langchain_dartmouth.py "llama" "dlink,eve" "../files/prompt_templates/prompt_template_boolean_question.txt" "../files/questions/201_to_263_boolean_questions_selected_data_types.txt" "../files/raw_chunks_size_600/" "../files/results/" 600 3
-
-# Usage 2: 
-# python3 query_langchain_dartmouth.py "llama" "dlink" "../files/prompt_templates/prompt_template_boolean_question.txt" "../files/questions/1_to_40_boolean_questions_selected_data_types.txt" "../files/raw_chunks_size_600/" "../files/results/" 600 3
-
-
-# Usage 3: Refined questions
-# python3 query_langchain_dartmouth.py "llama" "arlo" "../files/prompt_templates/prompt_template_boolean_question_w_explanation.txt" "../files/questions/refine_questions/refine_questions_subset.txt" "../../../files/chunks/chunks_size_5000/" "../files/results/refined_questions_v1/" 5000 3
-
-
 
 import os
 import json
@@ -366,7 +336,6 @@ def call_together_ai(prompt, client, model_name, temp):
 
     else:
         # This handles the case where model_name is not the one this function supports
-        # This prevents an UnboundLocalError that would happen in your original code
         print(f"Warning: call_together_ai was called with an unsupported model_name: {model_name}")
         # response_content remains None
 

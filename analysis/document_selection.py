@@ -1,5 +1,5 @@
 # %% [markdown]
-# # E7. Document selection on unseen questions (C5, C1-c) and corrected human scores (E8-b)
+# Document selection on unseen questions and comparison with human scores.
 #
 # Methods per LLM (selection rule as in Table 4: highest standard accuracy on the training cases;
 # ties go to Policy):

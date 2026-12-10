@@ -16,7 +16,7 @@ SOURCE_ID = {("manual", "A1"): "A1", ("manual", "A2"): "A2", ("manual", "AE"): "
              ("policy", "A3"): "A1", ("policy", "A4"): "A2", ("policy", "AE"): "A3"}
 FIELDS = {1: "field1_answer", 2: "field2_info_available", 3: "field3_inference",
           4: "field4_page", 5: "field5_note"}
-# Column order of the No Context columns in all_gt_llm_clean_major_data_only.csv.
+# Order of the No Context model columns.
 NOCONTEXT_ORDER = ["gemini2flash", "llama4maverick", "llama3211b", "claude3haiku", "llama318b",
                    "gemini25flash", "gpt5", "deepseekv3", "gpt5mini", "gpt4omini"]
 
@@ -32,8 +32,7 @@ def nc_col(model: str) -> str:
 
 
 def results_table() -> pd.DataFrame:
-    """Columns of combined_all_gt_llm_nov122025_complete_useful.csv (and of all_gt_llm.csv) used
-    by the paper's analyses: annotations, three-way ground truth, and the answers of the 10 LLMs."""
+    """Return annotations, ground truth and model answers in the format used by the analyses."""
     df = rc.load_cases()
     out = pd.DataFrame({"device": df["device"], "question_category": df["category"], "EQ": df["eq"]})
     a = pd.read_csv(rc.DATA_DIR / "annotations" / "annotations.csv")
@@ -65,7 +64,7 @@ def results_table() -> pd.DataFrame:
 
 
 def clean_major_table() -> pd.DataFrame:
-    """Columns of all_gt_llm_clean_major_data_only.csv."""
+    """Return ground-truth labels and model answers across context conditions."""
     df = rc.load_cases()
     out = pd.DataFrame({"device": df["device"], "question_category": df["category"], "EQ": df["eq"]})
     for ref in ("manual", "policy", "combined"):
@@ -79,7 +78,7 @@ def clean_major_table() -> pd.DataFrame:
 
 
 def all_ba() -> pd.DataFrame:
-    """Columns of all_ba.csv: per-device balanced accuracy (rounded to 3 decimals) of each LLM under
+    """Per-device balanced accuracy (rounded to 3 decimals) of each LLM under
     each condition, scored against the ground truth of the condition (Combined for No Context)."""
     df = rc.load_cases()
     rows = []

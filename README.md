@@ -104,7 +104,7 @@ With a document, one "Yes", one "No", and one "Unknown" give "Unknown"; without 
 For the No Context condition, only the counts of the replies were stored, not the reply texts. -->
 
 <!-- The audit files give the number of quotes in each response and the number found in the document instead of the quote text. -->
-<!-- In the free text, passages copied from the converted documents are replaced with "[document text removed]". -->
+<!-- The marker "[document text removed]" identifies removed passages. Some annotation notes retain excerpts from public support pages. -->
 
 ## AI use
 

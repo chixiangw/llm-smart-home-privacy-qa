@@ -80,9 +80,9 @@ check("Section 7.1", "share No, all labels (%)", 3.8, round(100 * (allg == 0).me
 # %% [markdown]
 # ## 2. Table 2: medians, Friedman, six Holm-corrected Wilcoxon tests
 #
-# The published pipeline reads `all_ba.csv`, where every per-device BA is rounded to 3 decimals.
+# The published pipeline reads the per-device score table, where every per-device BA is rounded to 3 decimals.
 # The point summary is the median over LLMs of each LLM's median over the 14 devices. We
-# recompute it (a) from `all_ba.csv` and (b) from the main CSV without rounding.
+# recompute it (a) from the per-device score table and (b) from the main CSV without rounding.
 
 # %%
 ab = legacy.all_ba()
@@ -92,7 +92,7 @@ for c in rc.CONDITIONS:
     for m in rc.MODELS:
         s = rc.per_device_scores(df, c, m)
         max_dev = max(max_dev, float((s.round(3) - abd[rc.raw_pred_col(c, m)].astype(float).reindex(s.index)).abs().max()))
-check("Appendix Table (per-device BA)", "max |recomputed BA (rounded) - all_ba.csv| over 560 values", 0.0, max_dev, tol=0.0005)
+check("Appendix Table (per-device BA)", "max |recomputed BA (rounded) - per-device score table| over 560 values", 0.0, max_dev, tol=0.0005)
 
 order = rc.MODELS_BY_BRAND
 med_ab = {c: [abd[rc.raw_pred_col(c, m)].astype(float).median() for m in order] for c in rc.CONDITIONS}
@@ -103,9 +103,9 @@ t2_rows = []
 for c in rc.CONDITIONS:
     m_ab = float(np.median(med_ab[c]))
     m_ex = float(tab_exact[c].median())
-    check("Table 2", f"median {c} (from all_ba.csv, round half up)", pub_med[c], rc.round_half_up(m_ab, 3), tol=0)
+    check("Table 2", f"median {c} (from the per-device score table, round half up)", pub_med[c], rc.round_half_up(m_ab, 3), tol=0)
     check("Table 2", f"median {c} (main CSV, no rounding)", pub_med[c], round(m_ex, 4),
-          note="0.6282 vs 0.629: per-device BA rounded to 3 decimals in all_ba.csv gives 0.6285" if c == "combined" else "")
+          note="0.6282 vs 0.629: per-device BA rounded to 3 decimals in the per-device score table gives 0.6285" if c == "combined" else "")
     t2_rows.append(dict(condition=c, median_all_ba=m_ab, median_main_csv=m_ex))
 fr = stats.friedmanchisquare(*[mean_ab[c] for c in rc.CONDITIONS])
 check("Table 2", "Friedman chi-square (per-LLM means, as in the notebook)", 25.32, round(fr.statistic, 2), tol=0.005)
@@ -127,7 +127,7 @@ pd.DataFrame(t2_rows)
 # %% [markdown]
 # ## 3. Table 3: Mann-Whitney U per LLM (original subset definitions)
 #
-# Original definition (notebook `info_available_vs_unavailable_cases_boxplot_v3.1.1/v3.1.2`):
+# Subsets used for the comparison
 # with-context side = cases where **both** annotators marked F2 = 1 in that document (184 Manual +
 # 355 Policy = 539), 28 per-device BA values (14 Manual + 14 Policy, rounded to 3 decimals);
 # No Context side = cases available in either document by the same rule (490), 14 values.
@@ -156,9 +156,9 @@ pd.DataFrame(t3)
 # %% [markdown]
 # ## 4. Table 4: per-EQ document selection (all 100 cells and the mean row)
 #
-# Re-implemented in `common/routing.py` from `code_new/optimized_routing/per_eq_routing_analysis.ipynb`:
-# LLM columns are BA; human columns are standard accuracy (the mismatch that E8-b corrects);
-# invalid annotator responses are dropped (NaN) as in the original notebook.
+# Document selection is implemented in src/iotqa/routing.py.
+# LLM columns are BA; human columns are standard accuracy (as reported in the published table);
+# invalid annotator responses are dropped (NaN).
 
 # %%
 pub_t4 = pd.DataFrame([
@@ -224,7 +224,7 @@ k_p = rc.cohen_kappa(df.f1_a1_policy, df.f1_a2_policy)
 check("Section 5", "Cohen's kappa on F1, pooled over 3,220 cases", 0.47, round(k_pooled, 3), tol=0.005,
       note=f"pooled = {k_pooled:.3f}; Manual = {k_m:.3f}; Policy = {k_p:.3f}; mean of the two = {(k_m + k_p) / 2:.3f}")
 check("Section 5", "Cohen's kappa on F1, mean of Manual and Policy kappas", 0.46, round((k_m + k_p) / 2, 2), tol=0,
-      note="the original notebook code_new/data_analysis/cohen_kappa.ipynb printed per-document kappas with 2 decimals (0.46, 0.45) from a file that no longer exists")
+      note="The per-document kappas were reported to two decimal places (0.46 and 0.45).")
 
 # %% [markdown]
 # ## 7. Section 7.6.2: GPT-5 and GPT-5 mini BA on F1-agreed and F1-disagreed cases
@@ -240,8 +240,8 @@ for (doc, m), (pa, pdg) in pub_762.items():
 # %% [markdown]
 # ## 8. Extra check for E6-d: Table 11 (Manual versus Policy per category)
 #
-# Reproduced with category-level BA per LLM (pooled over devices, rounded to 3 decimals as in
-# `per category/acc_per_eq_category copy.ipynb`), one-sided Wilcoxon over the 10 LLMs, no correction.
+# Per-model category BA is pooled over devices and rounded to three decimals.
+# The one-sided Wilcoxon test uses the ten LLMs without correction.
 # The published "Delta Med." equals the **median of the paired differences**, not
 # median(Manual) - median(Policy) as the caption states.
 
@@ -264,10 +264,7 @@ for cat, g in df.groupby("category", sort=False):
 t11 = pd.DataFrame(t11)
 check("Table 11", "number of categories with one-sided p < 0.05", 16, int(t11.sig_one_sided.sum()), tol=0)
 for r in t11[t11.sig_one_sided].itertuples():
-    # check("Table 11", f"delta {r.category} (median of paired differences)", pub_t11[r.category], round(r.median_of_diffs, 3))  # before 2026-12-09
-    # [ARTIFACT 2026-12-09] Four medians are exact ties at the fourth decimal (for example 0.2745). The original
-    # notebook rounded them with Python's round() after floating-point steps that differ slightly from these,
-    # so the printed value can be either neighbour. The unrounded value is shown; the tolerance is 0.001.
+    # For ties at the fourth decimal, allow either adjacent rounded value within 0.001.
     tie = abs(abs(r.median_of_diffs) * 1000 % 1 - 0.5) < 1e-6
     check("Table 11", f"delta {r.category} (median of paired differences)", pub_t11[r.category],
           round(r.median_of_diffs, 4) if tie else round(r.median_of_diffs, 3),
@@ -291,8 +288,7 @@ t11
 
 # %%
 ch = pd.DataFrame(checks)
-# [ARTIFACT] The checks above are labeled with the numbering of the originally submitted paper. The
-# released file uses the numbering of the final paper (old label -> new label).
+# Map the check identifiers to their locations in the published paper.
 NUMBERING_FINAL_PAPER = {
     "Section 4.3": "Appendix A.2 (with Table 5)", "Table 1": "Table 1", "Section 5": "§4.6.4",
     "Section 7.1": "§6.1", "Appendix Table (per-device BA)": "Table 7", "Table 2": "Table 2",
@@ -302,10 +298,10 @@ NUMBERING_FINAL_PAPER = {
 ch["item"] = ch["item"].map(NUMBERING_FINAL_PAPER)
 assert ch["item"].notna().all()
 # [ARTIFACT 2026-12-09] Two checks compare with intermediate project values, not with numbers printed in
-# the final paper: the 560 per-device scores against the project's all_ba.csv (Table 7 itself is compared
+# the final paper: the 560 per-device scores against the per-device score table (Table 7 itself is compared
 # cell by cell in compare_with_paper.py) and the mean of the per-document kappas (the paper prints the
 # pooled kappa, 0.47, which is checked separately).
-INTERNAL = ["max |recomputed BA (rounded) - all_ba.csv| over 560 values",
+INTERNAL = ["max |recomputed BA (rounded) - per-device score table| over 560 values",
             "Cohen's kappa on F1, mean of Manual and Policy kappas"]
 ch.loc[ch["quantity"].isin(INTERNAL), "item"] = "internal check (not printed in the paper)"
 assert (ch["item"] == "internal check (not printed in the paper)").sum() == len(INTERNAL)
@@ -315,10 +311,9 @@ ch[ch.status != "pass"]
 
 # %%
 explain = {
-    "median combined (main CSV, no rounding)": "Not an error. The paper value comes from all_ba.csv, where per-device BA is rounded to 3 decimals; the median of the 10 per-LLM medians is then 0.6285, which rounds to 0.629. Without rounding it is 0.6282. Report 0.628 in the revision if the recomputed pipeline is used, or keep 0.629 with the note.",
+    "median combined (main CSV, no rounding)": "Not an error. The paper value comes from the per-device score table, where per-device BA is rounded to 3 decimals; the median of the 10 per-LLM medians is then 0.6285, which rounds to 0.629. Without rounding it is 0.6282.",
 }
 lines = ["# E0 report: regression checks", "",
-         # f"Generated by `code_new/revision_2026nov/e0/e0_regression_checks.ipynb`. {len(ch)} checks: "  # before 2026-12-09
          f"Generated by `analysis/paper_tables.py`. {len(ch)} checks: "
          f"{int((ch.status == 'pass').sum())} pass, {int((ch.status != 'pass').sum())} mismatch.", "",
          "## Mismatches and their causes", ""]
@@ -334,14 +329,11 @@ for r in notes_df.itertuples():
     lines.append(f"- {r.check}: {r.result}")
 lines += ["", "## Known item within tolerance", "",
           "- Table 2, Combined median: the main CSV gives 0.6282 (difference 0.0008, within the 0.001 "
-          "tolerance). The published 0.629 is reproduced exactly from all_ba.csv, where each per-device "
+          "tolerance). The published 0.629 is reproduced exactly from the per-device score table, where each per-device "
           "BA is rounded to 3 decimals; the median of the 10 per-LLM medians is then 0.6285, which rounds "
           "half up to 0.629. All p-values and decisions are identical under both sources.",
           "", "## Conclusion", "",
-          # "Every published number in the E0 list is reproduced. The only mismatch is the kappa (0.47 "
-          # "versus 0.46), whose cause is a different pooling (see above); the Combined median differs only "
-          # "by rounding. Later notebooks may proceed."]  # before 2026-12-09
-          f"{int((ch.status == 'pass').sum())} of {len(ch)} checks passed (within the stated tolerance)."]  # [ARTIFACT 2026-12-09]
+          f"{int((ch.status == 'pass').sum())} of {len(ch)} checks passed (within the stated tolerance)."]
 (OUT / "e0_report.md").write_text("\n".join(lines) + "\n")
 man.add_output(OUT / "e0_report.md")
 man.notes = {"n_checks": len(ch), "n_pass": int((ch.status == "pass").sum())}

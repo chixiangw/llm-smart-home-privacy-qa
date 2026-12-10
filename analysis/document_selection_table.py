@@ -1,9 +1,8 @@
 """Table 3 of the paper: per-question selection of the context document.
 
 Builds the data rows of Table 3 from outputs/document_selection/ (written by document_selection.py)
-and writes them to outputs/document_selection/item7c_latex/table4_with_loqo_rows.tex (the file name
-comes from an earlier draft of the paper, in which this was Table 4). Also prints the gains over the
-Policy baseline that the text of Section 6.5 reports.
+and writes them to outputs/document_selection/item7c_latex/table4_with_loqo_rows.tex.
+It also prints the gains over the Policy baseline reported in Section 6.5.
 
 Panel (a) covers the information-available cases and panel (b) the information-unavailable cases.
 For each panel, the columns are: Policy (LLM), leave-one-device-out (LLM, human), leave-one-question-out

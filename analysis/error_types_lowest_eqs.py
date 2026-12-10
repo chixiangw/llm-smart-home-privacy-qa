@@ -4,8 +4,6 @@ Supports one clause in Section 6.4: on the EQs with the lowest BA, most errors w
 answers. BA per EQ is computed over the answers of the ten LLMs for the 14 devices (140 answers),
 against the matched ground truth. Existing answers only.
 
-Run from this folder: python e4b_lowest_ba_eq_error_types_src.py
-Output: code_new/derived_data/revision_2026nov/e4/e4b_lowest_ba_eq_error_types.csv
 """
 import sys
 import warnings

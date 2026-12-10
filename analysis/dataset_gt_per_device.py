@@ -1,8 +1,4 @@
-"""Appendix figure: distribution of the Combined ground-truth labels for each device.
-
-Generated from the cells [0, 1, 2, 3] of the authors' notebook code/plot/code/analysis_gt_per_device.ipynb; the cell code is unchanged except
-for data loading (released data through iotqa.legacy) and output paths.
-"""
+"""Appendix figure: distribution of the Combined ground-truth labels for each device."""
 import warnings
 
 import numpy as np
@@ -116,37 +112,7 @@ chunk_df
 fig = go.Figure()
 
 
-# [2026-12-04 camera-ready palette] Previous colors (Okabe-Ito blue, bluish green, grey), kept for rollback.
-# To go back: uncomment these three lines and comment out the block below.
-# fig.add_trace(go.Bar(x=chunk_df['device'], y=chunk_df['1'], name="Yes", marker_color = "#0072B2", marker_pattern_shape="/"))
-# fig.add_trace(go.Bar(x=chunk_df['device'], y=chunk_df['0'], name="No", marker_color = "#009E73", marker_pattern_shape="\\"))
-# fig.add_trace(go.Bar(x=chunk_df['device'], y=chunk_df['2'], name="Unknown", marker_color="#D9D9D9"))
-
-# [2026-12-04 camera-ready palette]
-# This figure shows the Combined ground truth, so the known labels use the Combined teal of the
-# paper-wide palette (same teal as "Combined" in Figure 9, "Both known, same answer" in Figure 8,
-# and the "Combined GT" box suggested for Figure 1). Unknown uses the shared neutral grey
-# (same grey as "Both unknown" in Figure 8). Hatches as before; hatch style and the thin white
-# gap between stacked segments match Figure 8.
-# Validator (Machado 2009 simulation, OKLab x100): Yes vs No dE 20.9 (deuteranopia), 21.3 (normal vision).
-# GT_LABEL_COLORS_2026DEC = {
-#     "Yes": "#2E9A87",      # Combined teal
-#     "No": "#17564C",       # dark teal
-#     "Unknown": "#D9DDE3",  # neutral grey (unknown / no information)
-# }
-# GT_PATTERN_2026DEC = dict(fillmode="overlay", fgcolor="rgba(255,255,255,0.55)", size=7, solidity=0.22)
-# GT_GAP_2026DEC = dict(color="white", width=0.8)
-# fig.add_trace(go.Bar(x=chunk_df['device'], y=chunk_df['1'], name="Yes", marker_color=GT_LABEL_COLORS_2026DEC["Yes"],
-#                      marker_pattern=dict(shape="/", **GT_PATTERN_2026DEC), marker_line=GT_GAP_2026DEC))
-# fig.add_trace(go.Bar(x=chunk_df['device'], y=chunk_df['0'], name="No", marker_color=GT_LABEL_COLORS_2026DEC["No"],
-#                      marker_pattern=dict(shape="\\", **GT_PATTERN_2026DEC), marker_line=GT_GAP_2026DEC))
-# fig.add_trace(go.Bar(x=chunk_df['device'], y=chunk_df['2'], name="Unknown", marker_color=GT_LABEL_COLORS_2026DEC["Unknown"],
-#                      marker_line=GT_GAP_2026DEC))
-
-# [2026-12-04 round 2: Okabe-Ito, option B]
-# Back to the original Okabe-Ito colors (author's choice). The only change from the paper version is that
-# the hatch style is written out, so that Figures 7, 8 and 9 use exactly the same hatch:
-# blue = "/", bluish green = "\\", grey = no hatch. Figure 8 uses the same color -> hatch pairs.
+# Use the same color and hatch for each label as in Figure 8.
 OKABE_HATCH = dict(fillmode="overlay", fgcolor="rgba(255,255,255,0.62)", size=7, solidity=0.18)
 fig.add_trace(go.Bar(x=chunk_df['device'], y=chunk_df['1'], name="Yes", marker_color="#0072B2",
                      marker_pattern=dict(shape="/", **OKABE_HATCH)))
@@ -210,6 +176,4 @@ fig.show()
 
 
 # %% Notebook cell 3
-# rc.save_fig(fig, OUT / "analysis_gt_per_device_260806.pdf", scale=2)  # previous palette (file in the paper before 2026-12-04)
-# rc.save_fig(fig, OUT / "analysis_gt_per_device_261204.pdf", scale=2)  # [2026-12-04 camera-ready palette] first proposal
-rc.save_fig(fig, OUT / "analysis_gt_per_device_261204_okabe.pdf", scale=2)  # [2026-12-04 round 2: Okabe-Ito, option B]
+rc.save_fig(fig, OUT / "analysis_gt_per_device_261204_okabe.pdf", scale=2)

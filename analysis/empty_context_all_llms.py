@@ -5,8 +5,6 @@ Supplements the empty-context control (E1) with the existing answers of the main
 of "No" among them. Tests: Wilcoxon signed-rank across the ten LLMs, and an exact McNemar test per
 LLM (Holm-corrected) for Manual versus Policy and Combined versus Policy.
 
-Run from this folder: python e1_unsupported_answers_all_llms_src.py
-Outputs: code_new/derived_data/revision_2026nov/e1/analysis_all_llms/
 """
 import json
 import sys

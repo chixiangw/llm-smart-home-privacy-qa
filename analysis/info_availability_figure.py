@@ -1,8 +1,4 @@
-"""Figure 4 (balanced accuracy on information-available and information-unavailable cases, with and without context).
-
-Generated from the cells [0, 1, 2, 3, 4, 5, 6, 8] of the authors' notebook info_availability/info_available_vs_unavailable_cases_boxplot_v3.1.1.ipynb; the cell code is unchanged except
-for data loading (released data through iotqa.legacy) and output paths.
-"""
+"""Figure 4 (balanced accuracy on information-available and information-unavailable cases, with and without context)."""
 import warnings
 
 import numpy as np
@@ -48,10 +44,6 @@ rc.LATEX_DIR.mkdir(parents=True, exist_ok=True)
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
-
-base_dir = "../../../../data/results/combined_gt_llm_nov122025/"
-
-all_gt_llm_file = base_dir + "all_gt_llm.csv"
 
 df = legacy.results_table()
 
@@ -655,7 +647,6 @@ fig.update_annotations(font=dict(size=20))
 # %% Notebook cell 8
 import copy
 
-# Palettes lifted from variant A of overall_eval/all_eqs_boxplot.ipynb.
 #
 # Canonical model names are "DeepSeek V3", "GPT-5 mini" and "GPT-5". `model_specs` above still
 # spells the last two "GPT 5 mini" and "GPT 5", so the copies are relabelled on the way through
@@ -743,13 +734,11 @@ fig_matte = restyle(fig, PALETTE_MATTE)
 fig_tol   = restyle(fig, PALETTE_TOL_MUTED)
 
 
-# Uncomment whichever wins. Kept commented so re-running the notebook cannot overwrite
-# the PDF that the save cell above produces.
 from datetime import datetime
 ts = datetime.now().strftime("%Y%m%d%H%M")
 
 
-# %% Layout of Figure 4 in the paper (from code_new/revision_2026nov/e8/fig4_info_availability_candidate_src.py)
+# Figure 4 layout
 fig = fig_matte
 TITLES = ["(a) Info-<b>available</b> cases, single document", "(b) Info-<b>unavailable</b> cases, single document",
           "(c) Info-<b>available</b> cases, <i>Combined</i>", "(d) Info-<b>unavailable</b> cases, <i>Combined</i>"]

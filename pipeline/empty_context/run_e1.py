@@ -1,18 +1,9 @@
-# ARTIFACT COPY of the script used for the paper; all lines are unchanged. This script queries online
-# LLMs, needs API keys, and is not run in the artifact. File paths refer to the original project layout.
+# Online collection requires API credentials and separate inputs.
 """Run the E1 prompt-only control (parallel, resumable).
-
-Examples (run from the repository root, in a shell where the API keys are loaded):
-  .venv/bin/python code_new/revision_2026nov/e1_prompt_only/run_e1.py \
-      --condition empty_context_no_device --model gpt-5 --devices "Apple HomePod" --questions 1-10
-
-  # all six models, all devices, all questions, 3 repeats (the full run)
-  .venv/bin/python code_new/revision_2026nov/e1_prompt_only/run_e1.py --condition empty_context_no_device --model all
 
 Output (one JSON line per response):
   <out>/<condition>/<model folder>/<device key>.jsonl
   <out>/<condition>/<model folder>/manifest.json
-Default <out>: code_new/derived_data/revision_2026nov/e1/raw
 
 Speed: requests are sent in parallel by a thread pool (--max-workers, default per host), with
 an optional cap on requests per minute (--rpm). Rate-limit (429), server (5xx), and time-out

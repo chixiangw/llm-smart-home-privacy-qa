@@ -1,13 +1,11 @@
 # %% [markdown]
-# # E4. Error analysis across all 10 LLMs (B-2, D1-b; editors' item 4)
+# Error analysis across ten LLMs.
 #
 # - E4-a: error composition per LLM and condition (correct, unsupported Yes, unsupported No,
 #   opposite, missed); figure (stacked bars) and full table.
 # - E4-b: per-EQ error ranking (error rate pooled over 10 LLMs x 14 devices = 140 answers per EQ
 #   and condition, device-bootstrap interval, composition) and a category summary.
 # - E4-c: consistency across LLMs (Spearman per LLM pair, Kendall's W) per condition.
-#   and under Manual (examples only, not evidence for all models).
-# E4-d (question tags, H4a to H4c) needs tags from two authors and is not run.
 #
 # Matched reference for Policy, Manual, Combined; No Context (Combined GT) is reported separately.
 # Rates use opportunities as denominators: unsupported over GT-Unknown cases; opposite and missed

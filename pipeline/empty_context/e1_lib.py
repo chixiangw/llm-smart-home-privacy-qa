@@ -1,11 +1,7 @@
-# ARTIFACT COPY of the script used for the paper; all lines are unchanged. This script queries online
-# LLMs, needs API keys, and is not run in the artifact. File paths refer to the original project layout.
+# Online collection requires API credentials and separate inputs.
 """E1 prompt-only control: prompts, model adapters, parsers, and aggregation.
 
-The request parameters copy the original scripts (do not edit those scripts):
-  code_new/basic_llm_query/query_llm.py             (with-context conditions)
-  code_new/basic_llm_query/query_llm_no_context.py  (No Context condition)
-See paper/PoPETs_202702_submission/review_revision/revision_experiment_plan.md, section E1.
+The request parameters follow the with-context and no-context query scripts.
 
 Differences from the original code are in response handling and transport only:
   - GPT-5 text is read with `response.output_text` (the original used `output[1].content[0].text`).

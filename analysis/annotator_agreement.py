@@ -1,13 +1,12 @@
 # %% [markdown]
 # # E2. Three-way agreement and the effect of label uncertainty
 #
-# Revision plan, Section 3, E2 (C3-a, E4-d, editors' item 2).
 # - E2-a: agreement before adjudication (raw, Cohen's kappa, Gwet's AC1, Krippendorff's alpha;
 #   three-way labels and F1 only; device-bootstrap 95% intervals), agreement by final label and by
 #   category, adjudication outcomes, and the sensitivity check for the 43 invalid responses.
 # - E2-b: label prevalence and AC1 next to kappa.
 # - E2-c: agreed-only robustness on `S_agreed_all` (954 cases) for Table 2, Finding 4, and
-#   Finding 5. The Finding 3 part needs E1 and is not run here.
+#   Finding 5.
 #
 # Three-way label of an annotator: Unknown if F2 = 0; Yes if F1 = 1; No if F1 = 0 (invalid
 # F1 = 1 with F2 = 0 maps to Unknown). Bootstrap: 2,000 resamples of the 14 devices, seed 20261102.

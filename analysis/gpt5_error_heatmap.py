@@ -1,16 +1,6 @@
-"""Candidate for the GPT-5 / GPT-5 mini error heat map (author review, 2026-11-12). Derived folder only.
-
-Same quantity as the published figure: for each model and context condition, the error cases by
-ground-truth label (rows) and model answer (columns), as a percentage of that model's errors under
-that condition (matched ground truth). Correct answers (diagonal) are not shown.
-
-Design changes:
-1. Columns in the paper's order: Policy, Manual, Combined.
-2. Designed at the print size of one text column, so that the text stays legible (the published
-   file is 1800 pt wide and is scaled down by a factor of about 9).
-3. One set of axis titles and tick labels; the number of errors is in each panel title.
-
-Run from this folder: python fig6_error_heatmap_candidate_src.py
+"""Error distribution for GPT-5 and GPT-5 mini by context condition.
+Each cell gives the percentage of model errors with that ground-truth label and answer.
+Correct answers are excluded.
 """
 import sys
 import warnings

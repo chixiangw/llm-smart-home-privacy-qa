@@ -1,5 +1,4 @@
-# ARTIFACT COPY of the script used for the paper; all lines are unchanged. This script queries online
-# LLMs, needs API keys, and is not run in the artifact. File paths refer to the original project layout.
+# Online collection requires API credentials and separate inputs.
 """
 Follow-up Evidence Audit: GPT-5 vs GPT-5 mini
 
